@@ -61,22 +61,27 @@ transform = Transform3D(0.5897879, -0.8075581, 0, 0.8075581, 0.5897879, 0, 0, 0,
 transform = Transform3D(0.5897879, -0.8075581, 0, 0.8075581, 0.5897879, 0, 0, 0, 1, 0.2129996, 0, 0)
 
 [node name="SensorPinzas" type="ShapeCast3D" parent="Modelo/CAMIÓN  •  avance X/01 • Torre Z/02 • Hombro Y/03 • Codo Y/04 • Muñeca estabilizada/06 • Cabezal" index="4" unique_id=1721174340]
-transform = Transform3D(1, -1.4210855e-14, 0, -7.1054274e-15, 1, 4.1985195e-15, 0, 1.1546318e-14, 1, 0, 1.3916221, -2.3841858e-07)
+transform = Transform3D(1, -2.842171e-14, 0, -1.4210855e-14, 1, 1.1303947e-14, 0, 2.5757172e-14, 1, 0, 0.61838675, 0)
 shape = SubResource("BoxShape3D_rvxav")
+target_position = Vector3(0, -0.2, 0)
+collision_mask = 13
 
 [node name="SensorCodo" type="ShapeCast3D" parent="Modelo/CAMIÓN  •  avance X/01 • Torre Z/02 • Hombro Y/03 • Codo Y" index="1" unique_id=326314053]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 1.05, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0, 0)
 shape = SubResource("BoxShape3D_l7s6d")
+target_position = Vector3(0, 0.05, 0)
 collision_mask = 9
 
 [node name="SensorHombro" type="ShapeCast3D" parent="Modelo/CAMIÓN  •  avance X/01 • Torre Z/02 • Hombro Y" index="1" unique_id=1143430130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0, 0)
 shape = SubResource("BoxShape3D_jyaov")
-target_position = Vector3(-1.2, 0, 0)
+target_position = Vector3(0, 0, 0)
 collision_mask = 9
 
 [node name="SensorPuesto" type="ShapeCast3D" parent="Modelo/CAMIÓN  •  avance X/01 • Torre Z" index="2" unique_id=546406879]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.039999902, 4.21305, 0.055000007)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 3.065, 0.055)
 shape = SubResource("BoxShape3D_weqku")
+target_position = Vector3(0, 0.05, 0)
 
 [node name="Rueda D1" parent="Modelo/CAMIÓN  •  avance X/Dirección1" parent_id_path=PackedInt32Array(479886939, 460187288) index="0" unique_id=453223643]
 transform = Transform3D(-0.48939475, -0.87206227, 0, 0.87206227, -0.48939475, 0, 0, 0, 1, 0, 0, 0)
@@ -110,7 +115,7 @@ shape = SubResource("BoxShape3D_r06le")
 transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 5, 10)
 current = true
 
-[node name="Grua" type="Node3D" parent="." unique_id=1771799899 node_paths=PackedStringArray("torre", "hombro", "codo", "muneca", "cable", "cabezal", "pinzas_x", "pinzas_z")]
+[node name="Grua" type="Node3D" parent="." unique_id=1771799899 node_paths=PackedStringArray("torre", "hombro", "codo", "muneca", "cable", "cabezal", "pinzas_x", "pinzas_z", "sensores", "sensor_pinzas")]
 script = ExtResource("3_fmo04")
 torre = NodePath("../Modelo/CAMIÓN  •  avance X/01 • Torre Z")
 hombro = NodePath("../Modelo/CAMIÓN  •  avance X/01 • Torre Z/02 • Hombro Y")
@@ -120,5 +125,7 @@ cable = NodePath("../Modelo/CAMIÓN  •  avance X/01 • Torre Z/02 • Hombro 
 cabezal = NodePath("../Modelo/CAMIÓN  •  avance X/01 • Torre Z/02 • Hombro Y/03 • Codo Y/04 • Muñeca estabilizada/06 • Cabezal")
 pinzas_x = [NodePath("../Modelo/CAMIÓN  •  avance X/01 • Torre Z/02 • Hombro Y/03 • Codo Y/04 • Muñeca estabilizada/06 • Cabezal/Orientación 0/Pinza 1"), NodePath("../Modelo/CAMIÓN  •  avance X/01 • Torre Z/02 • Hombro Y/03 • Codo Y/04 • Muñeca estabilizada/06 • Cabezal/Orientación 2/Pinza 3")]
 pinzas_z = [NodePath("../Modelo/CAMIÓN  •  avance X/01 • Torre Z/02 • Hombro Y/03 • Codo Y/04 • Muñeca estabilizada/06 • Cabezal/Orientación 1/Pinza 2"), NodePath("../Modelo/CAMIÓN  •  avance X/01 • Torre Z/02 • Hombro Y/03 • Codo Y/04 • Muñeca estabilizada/06 • Cabezal/Orientación 3/Pinza 4")]
+sensores = [NodePath("../Modelo/CAMIÓN  •  avance X/01 • Torre Z/SensorPuesto"), NodePath("../Modelo/CAMIÓN  •  avance X/01 • Torre Z/02 • Hombro Y/SensorHombro"), NodePath("../Modelo/CAMIÓN  •  avance X/01 • Torre Z/02 • Hombro Y/03 • Codo Y/SensorCodo")]
+sensor_pinzas = NodePath("../Modelo/CAMIÓN  •  avance X/01 • Torre Z/02 • Hombro Y/03 • Codo Y/04 • Muñeca estabilizada/06 • Cabezal/SensorPinzas")
 
 [editable path="Modelo"]
