@@ -7,14 +7,32 @@ extends CharacterBody3D
 @export var rozamiento: float = 4.0       # al soltar el acelerador
 @export var giro_max: float = 1.5         # rad/s a velocidad máxima
 
-var velocidad: float = 0.0                # velocidad escalar en el eje de avance
+# Cada forma (hija directa del camión) copia la posición de su referencia
+# (un Marker3D dentro de la grúa), así el brazo girado bloquea al camión.
+@export var formas_brazo: Array[CollisionShape3D] = []
+@export var referencias_brazo: Array[Node3D] = []
+
+var velocidad: float = 0.0
 var gravedad: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 
 func _physics_process(delta: float) -> void:
+	if not _controlo():
+		return
+	_seguir_brazo()
 	_acelerar(delta)
 	_girar(delta)
 	_mover(delta)
+
+
+# Fase de red: sustituir por GDSync.is_gdsync_owner(self) o equivalente.
+func _controlo() -> bool:
+	return true
+
+
+func _seguir_brazo() -> void:
+	for i in mini(formas_brazo.size(), referencias_brazo.size()):
+		formas_brazo[i].global_transform = referencias_brazo[i].global_transform
 
 
 func _acelerar(delta: float) -> void:
