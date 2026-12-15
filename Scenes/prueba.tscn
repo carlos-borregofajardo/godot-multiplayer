@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dnefwoxdhdgs1"]
+
+[ext_resource type="PackedScene" uid="uid://cfgcwkncykob1" path="res://Scenes/Jugador/camion.tscn" id="1_34wsd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mjkrw"]
+size = Vector3(50, 0.5, 50)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mjkrw"]
+size = Vector3(50, 0.5, 50)
+
+[node name="Node3D" type="Node3D" unique_id=1665801420]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2073875747]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=116160442]
+shape = SubResource("BoxShape3D_mjkrw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=165558042]
+mesh = SubResource("BoxMesh_mjkrw")
+
+[node name="Camion" parent="." unique_id=1917128950 instance=ExtResource("1_34wsd")]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=181066270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.3262463, 0)
+light_energy = 0.19
+light_size = 1.0
+omni_range = 4096.0
+omni_attenuation = -0.667

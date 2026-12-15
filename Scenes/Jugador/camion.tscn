@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cfgcwkncykob1"]
+
+[ext_resource type="Script" uid="uid://57w2kwagylvf" path="res://Scripts/Jugador/camion.gd" id="1_2ixfm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mjkrw"]
+size = Vector3(2.5, 2, 6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mjkrw"]
+size = Vector3(2.5, 2, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gqhdy"]
+size = Vector3(2.61, 1.54, 6.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_asod4"]
+size = Vector3(2.95, 2.66, 2.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r06le"]
+size = Vector3(2.54, 1.44, 2.75)
+
+[node name="Camion" type="CharacterBody3D" unique_id=1917128950]
+script = ExtResource("1_2ixfm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1180507315]
+shape = SubResource("BoxShape3D_mjkrw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=300003216]
+mesh = SubResource("BoxMesh_mjkrw")
+
+[node name="Carroceria" type="StaticBody3D" parent="." unique_id=841037068]
+collision_layer = 0
+collision_mask = 8
+
+[node name="Bastidor" type="CollisionShape3D" parent="Carroceria" unique_id=1925050843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0.12)
+shape = SubResource("BoxShape3D_gqhdy")
+
+[node name="Cabina" type="CollisionShape3D" parent="Carroceria" unique_id=2046595069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.06, -2.27)
+shape = SubResource("BoxShape3D_asod4")
+
+[node name="Tolva" type="CollisionShape3D" parent="Carroceria" unique_id=1292600258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 1.96)
+shape = SubResource("BoxShape3D_r06le")
+
+[node name="CamTercera" type="Camera3D" parent="." unique_id=1432050808]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 5, 10)
+current = true
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1771799899]

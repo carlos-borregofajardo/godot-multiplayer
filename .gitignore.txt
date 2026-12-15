@@ -1,0 +1,35 @@
+
+# Godot - archivos temporales y caché
+.godot/
+
+# Archivos importados y temporales
+.import/
+
+# Logs
+*.log
+
+# Exportaciones
+/export.cfg
+/export_presets.cfg
+
+# Builds
+/builds/
+/export/
+
+# Blender
+blender/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs y editores
+.vscode/
+.idea/
+
+# Archivos temporales
+*.tmp
+*.bak
+*.swp
+*~
